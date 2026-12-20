@@ -33,6 +33,8 @@ public final class Tasks {
     private final WorldView world;
     private final EventLog events;
     private final java.util.function.Function<JsonObject, JsonObject> query;
+    private static final java.util.Set<String> SCREEN_TASKS = java.util.Set.of(
+            "ui_click", "ui_key", "ui_type", "close", "respawn", "query", "screenshot", "wait", "chat");
 
     private final Deque<Task> queue = new ArrayDeque<>();
     private final java.util.Map<Long, JsonObject> finished = new java.util.LinkedHashMap<>();
@@ -114,6 +116,15 @@ public final class Tasks {
         }
         Task task = active;
         if (task == null) {
+            return;
+        }
+        if (mc.screen != null && !SCREEN_TASKS.contains(task.type)) {
+            task.finish("failed", "screen open: " + mc.screen.getTitle().getString()
+                    + " (use ui_click/close/respawn first)");
+            report(task);
+            if (active == task) {
+                active = null;
+            }
             return;
         }
         if (mc.level != null && mc.level.getGameTime() - task.startedTick > task.timeoutTicks) {
@@ -247,6 +258,15 @@ public final class Tasks {
                 return JsonUtil.ok();
             });
             case "query" -> new QueryTask(a);
+            case "respawn" -> new SimpleTask("respawn", () -> {
+                if (mc.player == null) {
+                    throw new BridgeException("no player");
+                }
+                mc.player.respawn();
+                JsonObject o = JsonUtil.ok();
+                o.addProperty("respawned", true);
+                return o;
+            });
             default -> null;
         };
     }

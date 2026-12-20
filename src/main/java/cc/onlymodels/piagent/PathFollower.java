@@ -144,8 +144,7 @@ public final class PathFollower {
     }
 
     private static void set(Minecraft mc, net.minecraft.client.KeyMapping key, boolean down) {
-        net.minecraft.client.KeyMapping.set(key.getKey(), down);
-        net.minecraft.client.KeyMapping.setAll();
+        key.setDown(down);
     }
 
     public void stop(Minecraft mc) {

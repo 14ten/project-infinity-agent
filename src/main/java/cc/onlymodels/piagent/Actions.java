@@ -196,8 +196,7 @@ public final class Actions {
     }
 
     private void press(KeyMapping key, boolean down) {
-        KeyMapping.set(key.getKey(), down);
-        KeyMapping.setAll();
+        key.setDown(down);
     }
 
     private KeyMapping key(String name) {
@@ -221,9 +220,8 @@ public final class Actions {
     public void releaseAll() {
         for (KeyMapping key : new KeyMapping[]{mc.options.keyUp, mc.options.keyDown, mc.options.keyLeft,
                 mc.options.keyRight, mc.options.keyJump, mc.options.keyShift, mc.options.keySprint}) {
-            KeyMapping.set(key.getKey(), false);
+            key.setDown(false);
         }
-        KeyMapping.setAll();
     }
 
     public JsonObject screenshot(String name) {
