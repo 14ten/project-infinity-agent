@@ -1138,9 +1138,6 @@ public final class Tasks {
             } else {
                 adoptScreen();
             }
-            if (cells.isEmpty() && phase != Phase.APPROACH && phase != Phase.OPEN) {
-                buildCells();
-            }
         }
 
         private void adoptScreen() {
@@ -1279,6 +1276,9 @@ public final class Tasks {
         }
 
         private Status tickGrid() {
+            if (cells.isEmpty()) {
+                buildCells();
+            }
             if (!(mc.screen instanceof AbstractContainerScreen<?>)) {
                 reason = "crafting screen closed unexpectedly";
                 return Status.FAILED;
