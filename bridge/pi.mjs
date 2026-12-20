@@ -36,6 +36,12 @@ async function main() {
       return print(await act({ type: 'move_to', x: Number(args[0]), y: Number(args[1]), z: Number(args[2]), range: Number(args[3] || 1.5) }));
     case 'mine':
       return print(await act({ type: 'mine', x: Number(args[0]), y: Number(args[1]), z: Number(args[2]) }));
+    case 'build':
+      return print(await act({ type: 'build_platform', x: Number(args[0]), y: Number(args[1]), z: Number(args[2]), width: Number(args[3] || 9), depth: Number(args[4] || 9), item: args[5], hollow: args.includes('hollow') }));
+    case 'dig':
+      return print(await act({ type: 'dig', from: args[0], to: args[1], max_blocks: Number(args[2] || 256) }));
+    case 'unstuck':
+      return print(await act({ type: 'unstuck', ticks: Number(args[0] || 20) }));
     case 'place':
       return print(await act({ type: 'place', x: Number(args[0]), y: Number(args[1]), z: Number(args[2]), face: args[3], item: args[4] }));
     case 'craft':
@@ -74,6 +80,9 @@ node bridge/pi.mjs recipes search <q> | get <id> | uses <item> | plan <item> <co
 node bridge/pi.mjs blocks [interesting|counts|find] [block] [radius]
 node bridge/pi.mjs move <x> <y> <z> [range]
 node bridge/pi.mjs mine <x> <y> <z>
+node bridge/pi.mjs build <x> <y> <z> [width] [depth] [item] [hollow]
+node bridge/pi.mjs dig <x1,y1,z1> <x2,y2,z2> [max]
+node bridge/pi.mjs unstuck [ticks]
 node bridge/pi.mjs place <x> <y> <z> [face] [item]
 node bridge/pi.mjs craft <recipe> [times]
 node bridge/pi.mjs click <slot> [mode]

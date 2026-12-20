@@ -122,7 +122,7 @@ public final class PathFollower {
         List<BlockPos> found = Pathfinder.find(mc.level, start, goal, 9000);
         if (found.isEmpty()) {
             double d = Math.sqrt(mc.player.distanceToSqr(goal.getX() + 0.5, goal.getY() + 0.5, goal.getZ() + 0.5));
-            if (d < 16.0) {
+            if (d < 64.0) {
                 path = List.of(goal);
                 index = 0;
                 return;

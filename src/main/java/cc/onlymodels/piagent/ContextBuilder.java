@@ -223,6 +223,15 @@ public final class ContextBuilder {
             int craftable = recipes.craftable(999).size();
             md.append("- fabricable maintenant : ").append(craftable).append(" recettes (").append(recipes.size())
                     .append(" indexées)\n");
+            JsonArray now = recipes.craftable(6);
+            if (now.size() > 0) {
+                List<String> ids = new ArrayList<>();
+                for (var entry : now) {
+                    JsonObject e = entry.getAsJsonObject();
+                    ids.add(e.get("output").getAsString() + " x" + e.get("crafts").getAsInt());
+                }
+                md.append("  - ex. : ").append(String.join(", ", ids)).append('\n');
+            }
         }
 
         try {

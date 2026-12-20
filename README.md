@@ -91,7 +91,7 @@ Le mod **sort** vers le relais (long-poll 20 s) : aucun port entrant chez le jou
 }
 ```
 
-Le serveur MCP expose 19 outils (`pi_observe`, `pi_screen`, `pi_recipes`, `pi_quests`, `pi_move`, `pi_craft`, …). `pi_observe` renvoie **tout le contexte injecté** d'un coup.
+Le serveur MCP expose 23 outils (`pi_observe`, `pi_screen`, `pi_recipes`, `pi_quests`, `pi_move`, `pi_build`, `pi_dig`, `pi_craft`, …). `pi_observe` renvoie **tout le contexte injecté** d'un coup.
 
 ### Boucle autonome fournie
 

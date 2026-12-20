@@ -136,6 +136,12 @@ export function actionsFromTool(name, args) {
       return [{ type: 'screenshot', name: args.name }];
     case 'pi_respawn':
       return [{ type: 'respawn' }];
+    case 'pi_build':
+      return [{ type: 'build_platform', x: args.x, y: args.y, z: args.z, width: args.width ?? 9, depth: args.depth ?? 9, item: args.item, hollow: args.hollow ?? false }];
+    case 'pi_dig':
+      return [{ type: 'dig', from: args.from, to: args.to, max_blocks: args.max_blocks ?? 256 }];
+    case 'pi_unstuck':
+      return [{ type: 'unstuck', ticks: args.ticks ?? 20 }];
     default:
       return null;
   }
@@ -307,6 +313,31 @@ export const TOOLS = [
     name: 'pi_respawn',
     description: 'Respawn after death (works from the death screen).',
     inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'pi_build',
+    description: 'Build a floor/platform from an origin: places width*depth blocks (hollow=perimeter only). Much faster than one place at a time.',
+    inputSchema: {
+      type: 'object', required: ['x', 'y', 'z', 'item'],
+      properties: {
+        x: { type: 'integer' }, y: { type: 'integer' }, z: { type: 'integer' },
+        width: { type: 'integer', default: 9 }, depth: { type: 'integer', default: 9 },
+        item: { type: 'string' }, hollow: { type: 'boolean', default: false },
+      },
+    },
+  },
+  {
+    name: 'pi_dig',
+    description: 'Dig a whole box from "x,y,z" to "x,y,z", skipping air, one block at a time.',
+    inputSchema: {
+      type: 'object', required: ['from', 'to'],
+      properties: { from: { type: 'string' }, to: { type: 'string' }, max_blocks: { type: 'integer', default: 256 } },
+    },
+  },
+  {
+    name: 'pi_unstuck',
+    description: 'Jump + strafe for a few ticks to get out of a hole or off a block.',
+    inputSchema: { type: 'object', properties: { ticks: { type: 'integer', default: 20 } } },
   },
   {
     name: 'pi_do',

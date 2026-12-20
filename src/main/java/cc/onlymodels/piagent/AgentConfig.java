@@ -21,6 +21,7 @@ public final class AgentConfig {
     public static final ForgeConfigSpec.IntValue MAX_EVENTS;
     public static final ForgeConfigSpec.BooleanValue HUD;
     public static final ForgeConfigSpec.BooleanValue CHAT_NOTIFY;
+    public static final ForgeConfigSpec.BooleanValue AUTO_RESPAWN;
     public static final ForgeConfigSpec.BooleanValue BLOCK_FILTER_STRICT;
 
     public static final ForgeConfigSpec.BooleanValue RELAY_ENABLED;
@@ -62,6 +63,8 @@ public final class AgentConfig {
                 .define("hud", true);
         CHAT_NOTIFY = b.comment("Print a chat line when a task finishes.")
                 .define("chat_notify", false);
+        AUTO_RESPAWN = b.comment("Automatically respawn when the death screen blocks a task.")
+                .define("auto_respawn", true);
         b.pop();
 
         b.push("relay");

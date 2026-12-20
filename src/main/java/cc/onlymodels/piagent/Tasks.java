@@ -35,6 +35,8 @@ public final class Tasks {
     private final java.util.function.Function<JsonObject, JsonObject> query;
     private static final java.util.Set<String> SCREEN_TASKS = java.util.Set.of(
             "ui_click", "ui_key", "ui_type", "close", "respawn", "query", "screenshot", "wait", "chat");
+    private static final java.util.Set<String> PRIORITY_TASKS = java.util.Set.of(
+            "ui_click", "ui_key", "ui_type", "close", "respawn", "query", "screenshot", "chat", "cancel", "unstuck");
 
     private final Deque<Task> queue = new ArrayDeque<>();
     private final java.util.Map<Long, JsonObject> finished = new java.util.LinkedHashMap<>();
@@ -63,7 +65,11 @@ public final class Tasks {
         task.startedAt = System.currentTimeMillis();
         task.timeoutTicks = action.has("timeout_ticks") ? action.get("timeout_ticks").getAsInt() : timeoutTicks;
         task.notify = action.has("notify") && action.get("notify").getAsBoolean();
-        queue.add(task);
+        if (PRIORITY_TASKS.contains(type) || action.has("priority") && action.get("priority").getAsBoolean()) {
+            queue.addFirst(task);
+        } else {
+            queue.addLast(task);
+        }
         JsonObject o = new JsonObject();
         o.addProperty("task", task.id);
         o.addProperty("type", task.type);
@@ -116,6 +122,18 @@ public final class Tasks {
         }
         Task task = active;
         if (task == null) {
+            return;
+        }
+        if (mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen && AgentConfig.AUTO_RESPAWN.get()
+                && !"respawn".equals(task.type)) {
+            if (mc.player != null) {
+                mc.player.respawn();
+            }
+            task.finish("failed", "died; auto-respawned, retry the action");
+            report(task);
+            if (active == task) {
+                active = null;
+            }
             return;
         }
         if (mc.screen != null && !SCREEN_TASKS.contains(task.type)) {
@@ -258,6 +276,9 @@ public final class Tasks {
                 return JsonUtil.ok();
             });
             case "query" -> new QueryTask(a);
+            case "build_platform" -> new PlaceManyTask(platform(a));
+            case "dig" -> new DigTask(a);
+            case "unstuck" -> new UnstuckTask(a.has("ticks") ? a.get("ticks").getAsInt() : 20);
             case "respawn" -> new SimpleTask("respawn", () -> {
                 if (mc.player == null) {
                     throw new BridgeException("no player");
@@ -280,6 +301,39 @@ public final class Tasks {
             return null;
         }
         return new BlockPos(a.get("x").getAsInt(), a.get("y").getAsInt(), a.get("z").getAsInt());
+    }
+
+    /** Expands build_platform {x,y,z,width,depth,hollow} into a blocks array for PlaceManyTask. */
+    private static JsonObject platform(JsonObject a) {
+        int x = a.has("x") ? a.get("x").getAsInt() : 0;
+        int y = a.has("y") ? a.get("y").getAsInt() : 64;
+        int z = a.has("z") ? a.get("z").getAsInt() : 0;
+        int width = a.has("width") ? a.get("width").getAsInt() : 9;
+        int depth = a.has("depth") ? a.get("depth").getAsInt() : 9;
+        boolean hollow = a.has("hollow") && a.get("hollow").getAsBoolean();
+        if (width < 1 || depth < 1 || (long) width * depth > 1024) {
+            throw new BridgeException("platform size must be 1..1024 blocks (width*depth)");
+        }
+        JsonObject out = new JsonObject();
+        com.google.gson.JsonArray blocks = new com.google.gson.JsonArray();
+        for (int dx = 0; dx < width; dx++) {
+            for (int dz = 0; dz < depth; dz++) {
+                boolean border = dx == 0 || dz == 0 || dx == width - 1 || dz == depth - 1;
+                if (hollow && !border) {
+                    continue;
+                }
+                JsonObject pos = new JsonObject();
+                pos.addProperty("x", x + dx);
+                pos.addProperty("y", y);
+                pos.addProperty("z", z + dz);
+                blocks.add(pos);
+            }
+        }
+        out.add("blocks", blocks);
+        if (a.has("item")) {
+            out.addProperty("item", a.get("item").getAsString());
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------ tasks
@@ -683,6 +737,122 @@ public final class Tasks {
                 }
             }
             return -1;
+        }
+    }
+
+    /** Digs a whole box, one block at a time, skipping air. */
+    final class DigTask extends Task {
+        private final JsonArray targets = new JsonArray();
+        private int index;
+        private int mined;
+        private int skipped;
+        private int failures;
+        private MineTask current;
+
+        DigTask(JsonObject a) {
+            super("dig");
+            if (!a.has("from") || !a.has("to")) {
+                throw new BridgeException("dig needs from and to (\"x,y,z\" each)");
+            }
+            int limit = a.has("max_blocks") ? a.get("max_blocks").getAsInt() : 256;
+            if (mc.level == null || mc.player == null) {
+                return;
+            }
+            String[] f = a.get("from").getAsString().split(",");
+            String[] t = a.get("to").getAsString().split(",");
+            BlockPos from = new BlockPos(Integer.parseInt(f[0]), Integer.parseInt(f[1]), Integer.parseInt(f[2]));
+            BlockPos to = new BlockPos(Integer.parseInt(t[0]), Integer.parseInt(t[1]), Integer.parseInt(t[2]));
+            BlockPos min = new BlockPos(Math.min(from.getX(), to.getX()), Math.min(from.getY(), to.getY()),
+                    Math.min(from.getZ(), to.getZ()));
+            BlockPos max = new BlockPos(Math.max(from.getX(), to.getX()), Math.max(from.getY(), to.getY()),
+                    Math.max(from.getZ(), to.getZ()));
+            if ((long) (max.getX() - min.getX() + 1) * (max.getY() - min.getY() + 1)
+                    * (max.getZ() - min.getZ() + 1) > 20000) {
+                throw new BridgeException("dig volume too large (max 20000 blocks)");
+            }
+            BlockPos center = mc.player.blockPosition();
+            java.util.List<BlockPos> list = new java.util.ArrayList<>();
+            BlockPos.betweenClosed(min, max).forEach(p -> {
+                if (!mc.level.getBlockState(p).isAir() && list.size() < limit) {
+                    list.add(p.immutable());
+                }
+            });
+            list.sort(java.util.Comparator.comparingDouble(center::distSqr));
+            list.forEach(p -> {
+                JsonObject o = new JsonObject();
+                o.add("pos", JsonUtil.pos(p));
+                targets.add(o);
+            });
+        }
+
+        @Override
+        Status tick() {
+            if (mc.player == null || mc.level == null || mc.gameMode == null) {
+                return Status.FAILED;
+            }
+            if (current == null) {
+                while (index < targets.size()) {
+                    JsonObject p = targets.get(index).getAsJsonObject().getAsJsonObject("pos");
+                    BlockPos pos = new BlockPos(p.get("x").getAsInt(), p.get("y").getAsInt(), p.get("z").getAsInt());
+                    index++;
+                    if (mc.level.getBlockState(pos).isAir()) {
+                        skipped++;
+                        continue;
+                    }
+                    current = new MineTask(pos);
+                    current.start();
+                    return Status.RUNNING;
+                }
+                JsonObject o = new JsonObject();
+                o.addProperty("mined", mined);
+                o.addProperty("skipped", skipped);
+                o.addProperty("failed", failures);
+                done(o);
+                return Status.DONE;
+            }
+            Task.Status status = current.tick();
+            if (status == Status.DONE) {
+                mined++;
+                current = null;
+            } else if (status == Status.FAILED) {
+                failures++;
+                current = null;
+                if (failures > 8) {
+                    reason = "too many blocks could not be broken";
+                    return Status.FAILED;
+                }
+            }
+            return Status.RUNNING;
+        }
+    }
+
+    /** Jump + strafe for a few ticks: gets out of a hole or off a block. */
+    final class UnstuckTask extends Task {
+        private final int ticks;
+        private int elapsed;
+        private boolean left;
+
+        UnstuckTask(int ticks) {
+            super("unstuck");
+            this.ticks = Math.max(4, Math.min(80, ticks));
+        }
+
+        @Override
+        Status tick() {
+            if (mc.player == null) {
+                return Status.FAILED;
+            }
+            if (elapsed % 8 == 0) {
+                left = !left;
+            }
+            actions.pressKey("jump", true);
+            actions.pressKey(left ? "left" : "right", true);
+            actions.pressKey("forward", true);
+            if (++elapsed >= ticks) {
+                actions.releaseAll();
+                return Status.DONE;
+            }
+            return Status.RUNNING;
         }
     }
 
