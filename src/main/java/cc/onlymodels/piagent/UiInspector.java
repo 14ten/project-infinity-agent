@@ -39,7 +39,7 @@ public final class UiInspector {
                 data.addProperty("class", screen.getClass().getName());
                 data.addProperty("title", screen.getTitle().getString());
                 if (screen instanceof AbstractContainerScreen<?> acs) {
-                    data.addProperty("menu", JsonUtil.name(ForgeRegistries.MENU_TYPES.getKey(acs.getMenu().getType())));
+                    data.addProperty("menu", menuType(acs.getMenu()));
                 }
                 events.add("screen_open", data);
             }
@@ -63,7 +63,7 @@ public final class UiInspector {
         if (screen instanceof AbstractContainerScreen<?> acs) {
             AbstractContainerMenu menu = acs.getMenu();
             o.addProperty("menu_class", menu.getClass().getName());
-            o.addProperty("menu_type", JsonUtil.name(ForgeRegistries.MENU_TYPES.getKey(menu.getType())));
+            o.addProperty("menu_type", menuType(menu));
             o.addProperty("container_id", menu.containerId);
             o.addProperty("gui_left", acs.getGuiLeft());
             o.addProperty("gui_top", acs.getGuiTop());
@@ -122,6 +122,14 @@ public final class UiInspector {
         }
         o.add("widgets", widgets);
         return o;
+    }
+
+    private static String menuType(AbstractContainerMenu menu) {
+        try {
+            return JsonUtil.name(ForgeRegistries.MENU_TYPES.getKey(menu.getType()));
+        } catch (Throwable t) {
+            return menu.getClass().getName();
+        }
     }
 
     public JsonObject clickSlot(int slot, int button, String mode) {
