@@ -142,6 +142,8 @@ export function actionsFromTool(name, args) {
       return [{ type: 'dig', from: args.from, to: args.to, max_blocks: args.max_blocks ?? 256 }];
     case 'pi_unstuck':
       return [{ type: 'unstuck', ticks: args.ticks ?? 20 }];
+    case 'pi_collect':
+      return [{ type: 'collect', radius: args.radius ?? 12, limit: args.limit ?? 64 }];
     default:
       return null;
   }
@@ -338,6 +340,11 @@ export const TOOLS = [
     name: 'pi_unstuck',
     description: 'Jump + strafe for a few ticks to get out of a hole or off a block.',
     inputSchema: { type: 'object', properties: { ticks: { type: 'integer', default: 20 } } },
+  },
+  {
+    name: 'pi_collect',
+    description: 'Walk over nearby dropped items so they are picked up.',
+    inputSchema: { type: 'object', properties: { radius: { type: 'number', default: 12 }, limit: { type: 'integer', default: 64 } } },
   },
   {
     name: 'pi_do',

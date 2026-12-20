@@ -278,6 +278,7 @@ public final class Tasks {
             case "query" -> new QueryTask(a);
             case "build_platform" -> new PlaceManyTask(platform(a));
             case "dig" -> new DigTask(a);
+            case "collect" -> new CollectTask(a);
             case "unstuck" -> new UnstuckTask(a.has("ticks") ? a.get("ticks").getAsInt() : 20);
             case "respawn" -> new SimpleTask("respawn", () -> {
                 if (mc.player == null) {
@@ -853,6 +854,79 @@ public final class Tasks {
                 return Status.DONE;
             }
             return Status.RUNNING;
+        }
+    }
+
+    /** Walks over dropped items so they get picked up. */
+    final class CollectTask extends Task {
+        private final java.util.List<net.minecraft.world.entity.item.ItemEntity> items = new java.util.ArrayList<>();
+        private final PathFollower follower = new PathFollower(actions);
+        private int index;
+        private int skipped;
+
+        CollectTask(JsonObject a) {
+            super("collect");
+            if (mc.level == null || mc.player == null) {
+                return;
+            }
+            double radius = a.has("radius") ? a.get("radius").getAsDouble() : 12.0;
+            int limit = a.has("limit") ? a.get("limit").getAsInt() : 64;
+            net.minecraft.world.phys.AABB box = mc.player.getBoundingBox().inflate(radius, 8, radius);
+            java.util.List<net.minecraft.world.entity.item.ItemEntity> found =
+                    mc.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box);
+            found.sort(java.util.Comparator.comparingDouble(mc.player::distanceToSqr));
+            for (var item : found) {
+                if (items.size() >= limit) {
+                    break;
+                }
+                items.add(item);
+            }
+        }
+
+        @Override
+        Status tick() {
+            if (mc.player == null || mc.level == null) {
+                return Status.FAILED;
+            }
+            while (index < items.size()) {
+                net.minecraft.world.entity.item.ItemEntity item = items.get(index);
+                if (!item.isAlive()) {
+                    index++;
+                    continue;
+                }
+                if (mc.player.distanceToSqr(item) < 2.25) {
+                    index++;
+                    continue;
+                }
+                if (follower.goal() == null || follower.goal().distSqr(item.blockPosition()) > 1) {
+                    follower.start(item.blockPosition(), 1.0, true);
+                }
+                if (follower.tick(mc)) {
+                    index++;
+                    follower.stop(mc);
+                }
+                return Status.RUNNING;
+            }
+            JsonObject o = new JsonObject();
+            o.addProperty("picked", index - skipped);
+            o.addProperty("skipped", skipped);
+            o.add("inventory", JsonUtil.GSON.toJsonTree(rtCounts()));
+            done(o);
+            return Status.DONE;
+        }
+
+        private JsonObject rtCounts() {
+            JsonObject o = new JsonObject();
+            if (mc.player == null) {
+                return o;
+            }
+            for (var stack : mc.player.getInventory().items) {
+                if (!stack.isEmpty()) {
+                    String id = JsonUtil.itemId(stack);
+                    o.addProperty(id, o.has(id) ? o.get(id).getAsInt() + stack.getCount() : stack.getCount());
+                }
+            }
+            return o;
         }
     }
 

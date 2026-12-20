@@ -61,6 +61,7 @@ Si le timeout est atteint : `status: "running"`, `timed_out: true` — poller `G
 | `place_many` | `blocks:[{x,y,z}],item?` | plateforme / mur, marche et pose |
 | `build_platform` | `x,y,z,width,depth,item,hollow?` | génère et pose une plateforme (≤ 1024 blocs) |
 | `dig` | `from,to,max_blocks?` | creuse une boîte, bloc par bloc |
+| `collect` | `radius?,limit?` | ramasse les items au sol |
 | `unstuck` | `ticks?` | saut + strafe pour se décoincer |
 | `craft` | `recipe,times?,table?,use_table?` | grille 2x2 ou table 3x3 |
 | `open` | `x,y,z` | approche + clic droit, attend la GUI |
