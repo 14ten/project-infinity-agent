@@ -78,7 +78,7 @@ public final class ContextBuilder {
         JsonObject main = player.getAsJsonObject("main_hand");
         md.append("- main : ").append(item(main)).append(" · off : ").append(item(player.getAsJsonObject("off_hand")))
                 .append(" · slot ").append(player.get("selected_slot").getAsString()).append('\n');
-        if (player.getAsJsonObject("effects").size() > 0) {
+        if (player.getAsJsonArray("effects").size() > 0) {
             md.append("- effets : ").append(player.getAsJsonObject("effects").toString()).append('\n');
         }
 
