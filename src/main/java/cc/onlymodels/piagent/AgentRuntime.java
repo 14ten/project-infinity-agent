@@ -73,7 +73,7 @@ public final class AgentRuntime {
         world.tick();
         quests.tick();
         joinedTicks++;
-        if (!recipes.ready() && joinedTicks > 20) {
+        if (!recipes.ready() && joinedTicks > 20 && joinedTicks % 100 == 0) {
             recipes.rebuild();
         }
     }

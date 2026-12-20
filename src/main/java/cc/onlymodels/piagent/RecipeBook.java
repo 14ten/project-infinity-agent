@@ -88,7 +88,7 @@ public final class RecipeBook {
                 // A broken modded recipe must never kill the index.
             }
         }
-        builtAt = System.currentTimeMillis();
+        builtAt = entries.isEmpty() ? 0 : System.currentTimeMillis();
         dumpAsync();
     }
 

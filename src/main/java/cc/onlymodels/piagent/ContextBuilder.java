@@ -235,8 +235,11 @@ public final class ContextBuilder {
                             .append(ev.get("type").getAsString());
                     if (ev.has("kind")) {
                         md.append(' ').append(ev.get("kind").getAsString());
-                        if (ev.has("new")) {
-                            md.append(' ').append(ev.get("new").getAsString());
+                        if ("broken".equals(ev.get("kind").getAsString()) && ev.has("old")) {
+                            md.append(' ').append(ev.get("old").getAsString());
+                        } else if (ev.has("new")) {
+                            md.append(' ').append(ev.has("old") ? ev.get("old").getAsString() + " -> " : "")
+                                    .append(ev.get("new").getAsString());
                         }
                         if (ev.has("pos")) {
                             md.append(' ').append(ev.get("pos").getAsJsonObject().get("x").getAsInt()).append(' ')

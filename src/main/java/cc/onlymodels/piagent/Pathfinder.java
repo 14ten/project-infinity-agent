@@ -68,7 +68,7 @@ public final class Pathfinder {
 
     private static List<BlockPos> candidateGoals(BlockGetter level, BlockPos target) {
         List<BlockPos> goals = new ArrayList<>();
-        for (int dy = 1; dy >= -2; dy--) {
+        for (int dy = 2; dy >= -6; dy--) {
             for (int dx = -2; dx <= 2; dx++) {
                 for (int dz = -2; dz <= 2; dz++) {
                     BlockPos p = target.offset(dx, dy, dz);
@@ -79,7 +79,7 @@ public final class Pathfinder {
             }
         }
         goals.sort(Comparator.comparingDouble(p -> p.distSqr(target)));
-        return goals.size() > 12 ? goals.subList(0, 12) : goals;
+        return goals.size() > 16 ? goals.subList(0, 16) : goals;
     }
 
     private static List<BlockPos> reconstruct(Map<BlockPos, BlockPos> parent, BlockPos end) {

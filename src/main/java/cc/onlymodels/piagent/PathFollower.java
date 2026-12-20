@@ -42,7 +42,10 @@ public final class PathFollower {
         }
         Vec3 player = mc.player.position();
         double dist = Math.sqrt(mc.player.distanceToSqr(goal.getX() + 0.5, goal.getY() + 0.5, goal.getZ() + 0.5));
-        if (dist <= range) {
+        double horizontal = Math.sqrt((player.x - (goal.getX() + 0.5)) * (player.x - (goal.getX() + 0.5))
+                + (player.z - (goal.getZ() + 0.5)) * (player.z - (goal.getZ() + 0.5)));
+        double vertical = Math.abs(player.y - goal.getY());
+        if (horizontal <= range && vertical <= 2.5) {
             actions.releaseAll();
             return true;
         }
@@ -106,7 +109,7 @@ public final class PathFollower {
         }
         if (path == null) {
             // No path: walk straight at the goal as a fallback.
-            return dist <= range + 0.5;
+            return horizontal <= range + 0.5;
         }
         return false;
     }
@@ -118,9 +121,8 @@ public final class PathFollower {
         BlockPos start = mc.player.blockPosition();
         List<BlockPos> found = Pathfinder.find(mc.level, start, goal, 9000);
         if (found.isEmpty()) {
-            // Close enough to walk in a straight line?
             double d = Math.sqrt(mc.player.distanceToSqr(goal.getX() + 0.5, goal.getY() + 0.5, goal.getZ() + 0.5));
-            if (d < 6.0) {
+            if (d < 16.0) {
                 path = List.of(goal);
                 index = 0;
                 return;
