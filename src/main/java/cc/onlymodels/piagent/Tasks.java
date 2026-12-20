@@ -702,6 +702,16 @@ public final class Tasks {
                 current = pos;
                 ticks = 0;
             }
+            if (item != null) {
+                int slot = findHotbar(item);
+                if (slot < 0) {
+                    reason = "out of " + item + " (placed " + index + ")";
+                    return Status.FAILED;
+                }
+                if (slot != mc.player.getInventory().selected) {
+                    actions.selectSlot(slot);
+                }
+            }
             Direction face = null;
             BlockPos against = null;
             for (Direction d : new Direction[]{Direction.DOWN, Direction.NORTH, Direction.SOUTH,
@@ -723,9 +733,14 @@ public final class Tasks {
             mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
                     new net.minecraft.world.phys.BlockHitResult(hit, face, against, false));
             mc.player.swing(InteractionHand.MAIN_HAND);
-            if (++ticks > 4) {
-                index++;
-                ticks = 0;
+            if (++ticks > 2) {
+                if (!mc.level.getBlockState(pos).isAir()) {
+                    index++;
+                    ticks = 0;
+                } else if (ticks > 10) {
+                    reason = "could not place at " + pos.toShortString() + " (placed " + index + ")";
+                    return Status.FAILED;
+                }
             }
             return Status.RUNNING;
         }
@@ -1074,7 +1089,7 @@ public final class Tasks {
 
     /** Crafts one recipe using the vanilla 2x2 grid or a nearby crafting table. */
     final class CraftTask extends Task {
-        enum Phase {APPROACH, OPEN, GRID, PLACE, VERIFY, TAKE, CLEANUP, FINISHED}
+        enum Phase {APPROACH, OPEN, WAIT_SCREEN, GRID, PLACE, VERIFY, TAKE, CLEANUP, FINISHED}
 
         private final JsonObject a;
         private Phase phase = Phase.GRID;
@@ -1127,6 +1142,9 @@ public final class Tasks {
             }
             if (table != null && !(mc.screen instanceof AbstractContainerScreen<?>)) {
                 phase = Phase.APPROACH;
+            } else if (table == null && !(mc.screen instanceof AbstractContainerScreen<?>)) {
+                mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                phase = Phase.WAIT_SCREEN;
             } else {
                 adoptScreen();
             }
@@ -1164,12 +1182,13 @@ public final class Tasks {
 
         private void buildCells() {
             cells.clear();
+            java.util.Map<String, Integer> counts = recipes.inventoryCounts();
             int width = entry.width > 0 ? entry.width : 2;
             int height = entry.height > 0 ? entry.height : Math.min(3, Math.max(1, entry.ingredients.size()));
             if (entry.width <= 0) {
                 for (List<String> ing : entry.ingredients) {
                     if (!ing.isEmpty()) {
-                        cells.add(ing.get(0));
+                        cells.add(pick(ing, counts));
                     }
                 }
                 if (cells.size() > gridCols * gridCols) {
@@ -1181,12 +1200,25 @@ public final class Tasks {
                 for (int col = 0; col < width; col++) {
                     int idx = row * width + col;
                     if (idx < entry.ingredients.size() && !entry.ingredients.get(idx).isEmpty()) {
-                        cells.add(entry.ingredients.get(idx).get(0));
+                        cells.add(pick(entry.ingredients.get(idx), counts));
                     } else {
                         cells.add("");
                     }
                 }
             }
+        }
+
+        private String pick(List<String> alternatives, java.util.Map<String, Integer> counts) {
+            String chosen = alternatives.get(0);
+            int best = -1;
+            for (String alternative : alternatives) {
+                int have = counts.getOrDefault(alternative, 0);
+                if (have > best) {
+                    best = have;
+                    chosen = alternative;
+                }
+            }
+            return chosen;
         }
 
         private int gridSlotForCell(int c) {
@@ -1203,6 +1235,7 @@ public final class Tasks {
             return switch (phase) {
                 case APPROACH -> tickApproach();
                 case OPEN -> tickOpen();
+                case WAIT_SCREEN -> tickWaitScreen();
                 case GRID -> tickGrid();
                 case PLACE -> tickPlace();
                 case VERIFY -> tickVerify();
@@ -1212,13 +1245,25 @@ public final class Tasks {
             };
         }
 
-        private Status tickApproach() {
-            if (follower.goal() == null) {
+        private Status tickApproach() {            if (follower.goal() == null) {
                 follower.start(table, 2.6, true);
             }
             if (follower.tick(mc)) {
                 follower.stop(mc);
                 phase = Phase.OPEN;
+            }
+            return Status.RUNNING;
+        }
+
+        private Status tickWaitScreen() {
+            if (mc.screen instanceof AbstractContainerScreen<?>) {
+                adoptScreen();
+                buildCells();
+                return Status.RUNNING;
+            }
+            if (++wait > 20) {
+                reason = "could not open the player inventory";
+                return Status.FAILED;
             }
             return Status.RUNNING;
         }
