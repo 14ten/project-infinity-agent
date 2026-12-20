@@ -34,7 +34,8 @@ public final class Tasks {
     private final EventLog events;
     private final java.util.function.Function<JsonObject, JsonObject> query;
     private static final java.util.Set<String> SCREEN_TASKS = java.util.Set.of(
-            "ui_click", "ui_key", "ui_type", "close", "respawn", "query", "screenshot", "wait", "chat");
+            "ui_click", "ui_key", "ui_type", "close", "respawn", "query", "screenshot", "wait", "chat",
+            "craft", "click_slot", "open");
     private static final java.util.Set<String> PRIORITY_TASKS = java.util.Set.of(
             "ui_click", "ui_key", "ui_type", "close", "respawn", "query", "screenshot", "chat", "cancel", "unstuck");
 
