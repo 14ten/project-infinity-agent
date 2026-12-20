@@ -89,12 +89,14 @@ public final class Tasks {
 
     public void tick() {
         if (mc.player == null) {
-            if (active != null) {
-                active = null;
-            }
-            queue.clear();
+            // Queries still work at the main menu; player tasks will fail with a reason.
+            tickOne();
             return;
         }
+        tickOne();
+    }
+
+    private void tickOne() {
         if (active == null && !queue.isEmpty()) {
             active = queue.poll();
             active.startedTick = mc.level == null ? 0 : mc.level.getGameTime();

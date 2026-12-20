@@ -57,6 +57,7 @@ public final class AgentRuntime {
 
     public void tick() {
         gameThread.drain(150);
+        tasks.tick();
         if (mc.player == null || mc.level == null) {
             return;
         }
@@ -71,7 +72,6 @@ public final class AgentRuntime {
         ui.tick();
         world.tick();
         quests.tick();
-        tasks.tick();
         joinedTicks++;
         if (!recipes.ready() && joinedTicks > 20) {
             recipes.rebuild();

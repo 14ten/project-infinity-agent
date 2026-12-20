@@ -156,7 +156,7 @@ public final class RelayClient {
 
     private void execute(JsonObject command) {
         JsonObject result = new JsonObject();
-        long id = command.has("id") ? command.get("id").getAsLong() : -1;
+        String id = command.has("id") ? command.get("id").getAsString() : "";
         result.addProperty("id", id);
         try {
             JsonObject action = command.getAsJsonObject("action");
