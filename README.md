@@ -30,7 +30,7 @@ Un mod **100 % client** pour le modpack [Project Infinity 0.1](https://github.co
 
 ## Actions du joueur
 
-`move_to` (A*), `mine`, `place`, `place_many` (plateformes/murs), `craft` (grille 2x2 ou table 3x3, 1..N fois), `click_slot`, `ui_click` / `ui_type` / `ui_key`, `open`, `use`, `use_on`, `attack`, `select`, `drop`, `chat`, `screenshot`, `query`.
+`move_to` (A*), `mine`, `place`, `place_many` (plateformes/murs), `craft` (grille 2x2 ou table 3x3, 1..N fois), `click_slot`, `ui_click` / `ui_type` / `ui_key`, `open`, `use`, `use_on`, `attack`, `select`, `drop`, `chat`, `respawn`, `screenshot`, `query`.
 
 Toutes passent par : touches clavier, `MultiPlayerGameMode`, clics de slots vanilla. Le serveur valide comme pour un joueur.
 

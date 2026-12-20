@@ -116,7 +116,7 @@ public final class ContextBuilder {
         }
 
         md.append("\n## Inventaire\n");
-        md.append("- chaudière/hotbar : ");
+        md.append("- hotbar : ");
         JsonArray hotbar = snapshot.inventory().getAsJsonArray("hotbar");
         List<String> bar = new ArrayList<>();
         for (var slot : hotbar) {

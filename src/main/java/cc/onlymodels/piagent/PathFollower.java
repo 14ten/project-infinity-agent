@@ -45,7 +45,7 @@ public final class PathFollower {
         double horizontal = Math.sqrt((player.x - (goal.getX() + 0.5)) * (player.x - (goal.getX() + 0.5))
                 + (player.z - (goal.getZ() + 0.5)) * (player.z - (goal.getZ() + 0.5)));
         double vertical = Math.abs(player.y - goal.getY());
-        if (horizontal <= range && vertical <= 2.5) {
+        if (horizontal <= range && vertical <= 4.0) {
             actions.releaseAll();
             return true;
         }

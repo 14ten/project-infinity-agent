@@ -275,6 +275,7 @@ public final class AgentRuntime {
         model.addProperty("interesting_total", world.interestingTotal());
         o.add("world_model", model);
         o.add("counts", world.counts());
+        o.add("keys", actions.keys());
         JsonObject bridge = new JsonObject();
         bridge.addProperty("http", http.running());
         bridge.addProperty("url", http.url());

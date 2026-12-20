@@ -69,6 +69,7 @@ Si le timeout est atteint : `status: "running"`, `timed_out: true` — poller `G
 | `ui_type` | `text` | remplit le champ focus |
 | `close` | — | ferme le container |
 | `chat` | `message` | message chat |
+| `respawn` | — | réapparaît après une mort |
 | `select` | `slot` (0–8) | hotbar |
 | `drop` | `all?` | jette l'item en main |
 | `wait` | `ticks` | attente |

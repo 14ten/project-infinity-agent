@@ -134,6 +134,8 @@ export function actionsFromTool(name, args) {
       return [{ type: 'chat', message: args.message }];
     case 'pi_screenshot':
       return [{ type: 'screenshot', name: args.name }];
+    case 'pi_respawn':
+      return [{ type: 'respawn' }];
     default:
       return null;
   }
@@ -300,6 +302,11 @@ export const TOOLS = [
     name: 'pi_chat',
     description: 'Send a chat message (no OP needed).',
     inputSchema: { type: 'object', required: ['message'], properties: { message: { type: 'string' } } },
+  },
+  {
+    name: 'pi_respawn',
+    description: 'Respawn after death (works from the death screen).',
+    inputSchema: { type: 'object', properties: {} },
   },
   {
     name: 'pi_do',
