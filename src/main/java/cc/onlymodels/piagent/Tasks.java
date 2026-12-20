@@ -104,35 +104,47 @@ public final class Tasks {
                 active.start();
                 events.add("task_started", active.brief());
             } catch (Throwable t) {
-                active.finish("failed", t.getMessage());
-                report(active);
-                active = null;
+                Task failed = active;
+                failed.finish("failed", t.getMessage());
+                report(failed);
+                if (active == failed) {
+                    active = null;
+                }
             }
         }
-        if (active == null) {
+        Task task = active;
+        if (task == null) {
             return;
         }
-        if (mc.level != null && mc.level.getGameTime() - active.startedTick > active.timeoutTicks) {
-            active.finish("failed", "timeout after " + active.timeoutTicks + " ticks");
-            report(active);
-            active = null;
+        if (mc.level != null && mc.level.getGameTime() - task.startedTick > task.timeoutTicks) {
+            task.finish("failed", "timeout after " + task.timeoutTicks + " ticks");
+            report(task);
+            if (active == task) {
+                active = null;
+            }
             return;
         }
         try {
-            Task.Status status = active.tick();
+            Task.Status status = task.tick();
             if (status == Task.Status.DONE) {
-                active.finish("done", null);
-                report(active);
-                active = null;
+                task.finish("done", null);
+                report(task);
+                if (active == task) {
+                    active = null;
+                }
             } else if (status == Task.Status.FAILED) {
-                active.finish("failed", active.reason);
-                report(active);
-                active = null;
+                task.finish("failed", task.reason);
+                report(task);
+                if (active == task) {
+                    active = null;
+                }
             }
         } catch (Throwable t) {
-            active.finish("failed", t.getMessage());
-            report(active);
-            active = null;
+            task.finish("failed", t.getMessage());
+            report(task);
+            if (active == task) {
+                active = null;
+            }
         }
     }
 
