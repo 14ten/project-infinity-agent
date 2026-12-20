@@ -115,6 +115,9 @@ public final class Tasks {
                 Task failed = active;
                 failed.finish("failed", t.getMessage());
                 report(failed);
+                if (!"press".equals(failed.type)) {
+                    actions.releaseAll();
+                }
                 if (active == failed) {
                     active = null;
                 }
@@ -129,51 +132,38 @@ public final class Tasks {
             if (mc.player != null) {
                 mc.player.respawn();
             }
-            task.finish("failed", "died; auto-respawned, retry the action");
-            report(task);
-            if (active == task) {
-                active = null;
-            }
+            end(task, "failed", "died; auto-respawned, retry the action");
             return;
         }
         if (mc.screen != null && !SCREEN_TASKS.contains(task.type)) {
-            task.finish("failed", "screen open: " + mc.screen.getTitle().getString()
+            end(task, "failed", "screen open: " + mc.screen.getTitle().getString()
                     + " (use ui_click/close/respawn first)");
-            report(task);
-            if (active == task) {
-                active = null;
-            }
             return;
         }
         if (mc.level != null && mc.level.getGameTime() - task.startedTick > task.timeoutTicks) {
-            task.finish("failed", "timeout after " + task.timeoutTicks + " ticks");
-            report(task);
-            if (active == task) {
-                active = null;
-            }
+            end(task, "failed", "timeout after " + task.timeoutTicks + " ticks");
             return;
         }
         try {
             Task.Status status = task.tick();
             if (status == Task.Status.DONE) {
-                task.finish("done", null);
-                report(task);
-                if (active == task) {
-                    active = null;
-                }
+                end(task, "done", null);
             } else if (status == Task.Status.FAILED) {
-                task.finish("failed", task.reason);
-                report(task);
-                if (active == task) {
-                    active = null;
-                }
+                end(task, "failed", task.reason);
             }
         } catch (Throwable t) {
-            task.finish("failed", t.getMessage());
-            report(task);
-            if (active == task) {
-                active = null;
-            }
+            end(task, "failed", t.getMessage());
+        }
+    }
+
+    private void end(Task task, String status, String reason) {
+        task.finish(status, reason);
+        report(task);
+        if (!"press".equals(task.type)) {
+            actions.releaseAll();
+        }
+        if (active == task) {
+            active = null;
         }
     }
 
