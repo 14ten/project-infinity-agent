@@ -86,6 +86,16 @@ public final class PathFollower {
         if (mc.player.isInWater()) {
             keys.jump = player.y < node.getY() + 0.9;
         }
+        if (stuck >= 2) {
+            // Blocked for a while: step back and strafe instead of pushing the wall.
+            keys.forward = false;
+            keys.back = true;
+            keys.left = stuck % 4 >= 2;
+            keys.right = !keys.left;
+            keys.jump = true;
+        } else if (mc.player.horizontalCollision && mc.player.onGround()) {
+            keys.jump = true;
+        }
         apply(mc, keys);
 
         every20:
@@ -137,6 +147,7 @@ public final class PathFollower {
 
     private void apply(Minecraft mc, KeyState keys) {
         set(mc, mc.options.keyUp, keys.forward);
+        set(mc, mc.options.keyDown, keys.back);
         set(mc, mc.options.keyLeft, keys.left);
         set(mc, mc.options.keyRight, keys.right);
         set(mc, mc.options.keySprint, keys.sprint);
@@ -167,6 +178,7 @@ public final class PathFollower {
 
     private static final class KeyState {
         boolean forward;
+        boolean back;
         boolean left;
         boolean right;
         boolean jump;
