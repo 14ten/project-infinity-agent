@@ -1,0 +1,40 @@
+{
+  "name": "Project Infinity 0.1",
+  "mc": "1.20.1",
+  "loader": "Forge 47.x",
+  "type": "skyblock expert",
+  "source": "github.com/BOLTMAGIC/Project-Infinity-0.1",
+  "tagline": "Du vide naît l'empire : skyblock tech/magic expert, 2765 quêtes, 43 chapitres.",
+  "rules": [
+    "Le mod est 100% client : aucune installation serveur, aucun OP, aucune commande.",
+    "Le joueur ne voit que les chunks chargés : le rayon par défaut est 48 blocs.",
+    "Les actions passent par les touches, les clics et les paquets de container vanilla.",
+    "Le serveur peut refuser une action (portée, protection, GUI), toujours lire le résultat."
+  ],
+  "progression": [
+    "Îlot skyblock : arbre, pierre, Ex Deorum (sieve, crucible, barrel) pour obtenir les premières ressources.",
+    "Premiers traitements : Thermal (pulverizer/furnace) et Mekanism (enrichment, os ?) pour doubler les minerais.",
+    "Énergie : générateurs Mekanism/Thermal, puis Powah et Flux Networks pour transporter l'énergie.",
+    "Stockage : Functional Storage + Sophisticated, puis Applied Energistics 2 (ME) pour l'autocraft.",
+    "Automatisation : Modular Routers / EnderIO / Integrated Dynamics + AE2 pattern providers et molecular assemblers.",
+    "ProjectE : table de transmutation et condensateurs pour convertir l'EMC ; AppliedE relie AE2 et ProjectE.",
+    "Magic : Botania (mana, runic altar, alfheim) et Blood Magic (autels, LP) pour les matériaux avancés.",
+    "Endgame : Draconic Evolution (fusion crafting), NuclearCraft (fission/fusion), Masterful Machinery (multiblocs), AE2 addons (ExtendedAE, AdvancedAE, NeoECOAE), Avaritia (Dire Crafting Table + Infinity)."
+  ],
+  "automation_opportunities": [
+    "Sieves Ex Deorum : un mechanical sieve alimenté en gravier/sable/poussière + transport (hopper, Modular Router, AE2) automatise le sifting. Vérifier la recette exacte au runtime : /v1/recipes?q=mechanical_sieve.",
+    "Marteau (hammer) pour casser les minerais en gravier, puis sieve pour les chunks, puis furnace pour les lingots.",
+    "Functional Storage : drawers + compacting drawers pour compacter automatiquement poussières/lingots/blocs.",
+    "AE2 : pattern provider + molecular assembler = autocrafting ; interface + storage bus pour brancher les machines.",
+    "Botania : mana pool + spreader + hopperhock pour collecter ; runic altar automatisable avec des droppers.",
+    "Mekanism : les factories traitent 3/5/7/9 items à la fois ; les upgrade kits se craftent, pas de GUI à cliquer pour installer (clic droit sur la machine)."
+  ],
+  "key_mod_ids": [
+    "ae2", "extendedae", "advanced_ae", "neoecoae", "appliede", "mekanism", "mekanismgenerators",
+    "thermal", "thermal_extra", "botania", "bloodmagic", "projecte", "avaritia", "draconicevolution",
+    "nuclearcraft", "masterfulmachinery", "exdeorum", "functionalstorage", "sophisticatedstorage",
+    "sophisticatedbackpacks", "modularrouters", "integrateddynamics", "enderio", "powah", "fluxnetworks",
+    "industrialforegoing", "mysticalagriculture", "hostilenetworks", "woot_revived", "mob_grinding_utils",
+    "cc_tweaked", "ftbquests", "jei", "journeymap"
+  ]
+}

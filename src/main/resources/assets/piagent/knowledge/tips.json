@@ -1,0 +1,66 @@
+[
+  {
+    "id": "reach",
+    "text": "Portée vanilla : 4.5 blocs pour casser/poser, 3 blocs pour ouvrir un container. Au-delà, le serveur ignore le clic. Utiliser move_to avant."
+  },
+  {
+    "id": "slot_clicks",
+    "text": "Les slots se cliquent par index (/v1/screen -> slots[].slot). mode=shift_left = QUICK_MOVE (range tout), mode=right = pose 1 item, mode=left = prend/pose la stack."
+  },
+  {
+    "id": "one_click_per_tick",
+    "text": "Le moteur exécute un clic par tick : enchaîner les clics via plusieurs actions ou /v1/actions, pas dans un seul tick."
+  },
+  {
+    "id": "hotbar",
+    "text": "Les items à poser doivent être dans la hotbar (slots 0..8). select_slot change le slot actif ; sinon le mod choisit tout seul pour mine/place."
+  },
+  {
+    "id": "tools",
+    "text": "Pour miner, le mod sélectionne automatiquement le meilleur outil de la hotbar. Mettre pioche/hache/pelle dans la hotbar avant de lancer un chantier."
+  },
+  {
+    "id": "gui_coordinates",
+    "text": "ui_click x/y sont en coordonnées GUI (pas en pixels écran), identiques aux champs x/y des slots et widgets renvoyés par /v1/screen."
+  },
+  {
+    "id": "screens",
+    "text": "Un container ouvert bloque les déplacements. Fermer avec l'action close, ou cliquer sur le bouton de fermeture (widget)."
+  },
+  {
+    "id": "path",
+    "text": "Le pathfinder A* gère les marches de 1 bloc et les chutes de 3 max ; pas d'échelles, pas de portes, pas de nage profonde. Repasser move_to si bloqué."
+  },
+  {
+    "id": "platform_layout",
+    "text": "Pour une grande plateforme : dalles 1 bloc, allées de 3 blocs entre les rangées de machines, câbles/énergie sous le sol, une salle énergie séparée, un contrôleur AE2 central. Éviter d'empiler les machines sur le même bloc."
+  },
+  {
+    "id": "build_order",
+    "text": "Construire par zones : fondation -> murs -> énergie -> traitement -> stockage -> autocraft. Vérifier chaque zone avec /v1/blocks?mode=grid avant de passer à la suivante."
+  },
+  {
+    "id": "place_many",
+    "text": "place_many accepte une liste de positions {x,y,z} : le joueur marche jusqu'à chaque bloc et le pose contre un voisin solide. Idéal pour les plateformes, murs et sols."
+  },
+  {
+    "id": "quotes",
+    "text": "Le livre de quêtes complet est dans le contexte (résumé) et via /v1/quests (tout, filtres status/q). Les ids sont les ids FTB (hex 16)."
+  },
+  {
+    "id": "recipes",
+    "text": "Les recettes viennent du RecipeManager client : /v1/recipes?q=... ; /v1/recipes/{id} ; /v1/recipes/uses?item=... ; /v1/recipes/plan?item=... calcule les manques."
+  },
+  {
+    "id": "multiblocks",
+    "text": "Un multibloc ne fonctionne que complet : lire la quête du chapitre (souvent un schéma) puis poser bloc par bloc, vérifier avec /v1/blocks?mode=grid."
+  },
+  {
+    "id": "chat",
+    "text": "chat envoie un message dans le chat (pas une commande OP). Les commandes /... passent par le serveur et peuvent être refusées ; le joueur n'est jamais OP."
+  },
+  {
+    "id": "screenshots",
+    "text": "screenshot écrit un PNG dans screenshots/ du dossier instance. Utile pour vérifier une GUI ou une plateforme."
+  }
+]

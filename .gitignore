@@ -1,0 +1,26 @@
+# Gradle / build
+.gradle/
+build/
+out/
+run/
+run-server/
+run-screenshots/
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Mod runtime output
+screenshots/
+config/piagent/recipes.json
+mcmodsrepo/
+
+# OS
+.DS_Store
+Thumbs.db

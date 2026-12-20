@@ -1,0 +1,314 @@
+[
+  {
+    "id": "ae2",
+    "name": "Applied Energistics 2",
+    "role": "Stockage numérique + autocrafting. Le cœur de l'usine.",
+    "key_blocks": [
+      "ME Controller (multibloc, max 7x7x7)",
+      "ME Drive + storage cells",
+      "ME Terminal / Crafting Terminal",
+      "Pattern Provider + Molecular Assembler",
+      "Interface, Import/Export Bus, Storage Bus",
+      "Energy Acceptor / Energy Cell"
+    ],
+    "gui": "Le terminal AE2 est un AbstractContainerScreen : slots de réseau virtuels + grille de craft (Crafting Terminal). Les slots 0..N sont les items du réseau, pas l'inventaire. Chercher avec la barre de recherche (widget text_field), cliquer un item le prend dans le curseur.",
+    "workflow": [
+      "Alimenter le réseau en énergie (Energy Acceptor ou cable).",
+      "ME Drive + cellules pour le stockage ; vérifier l'icône d'énergie dans le terminal.",
+      "Terminal pour déposer/sortir ; shift-clic pour vider l'inventaire dans le réseau.",
+      "Pattern Provider collé à un Molecular Assembler + pattern encodé = autocraft.",
+      "Storage Bus sur un coffre/machine pour l'exposer au réseau.",
+      "Crafting CPU (1k/4k/16k/64k) pour les gros crafts."
+    ],
+    "tips": [
+      "Les slots du terminal sont virtuels : /v1/screen donne les items et les tooltips, pas besoin de connaître AE2.",
+      "Pour automatiser une machine : Interface (entrée) + Import Bus (sortie) ou Export Bus + Storage Bus.",
+      "Les patterns sont dans le Pattern Encoding Terminal ; un pattern = recette + substitutions.",
+      "Un réseau sans énergie ne répond plus : vérifier l'Energy Acceptor."
+    ],
+    "pitfalls": ["Ne pas casser le contrôleur en cours de craft.", "Les câbles ont des variantes (covered/dense) ; les couleurs ne changent pas la fonction."]
+  },
+  {
+    "id": "extendedae",
+    "name": "ExtendedAE / AdvancedAE / NeoECOAE",
+    "role": "Addons AE2 : pattern providers étendus, quantum computer, multiblocs ECO.",
+    "key_blocks": ["Extended Pattern Provider", "Circuit Cutter", "Quantum Computer (multibloc)", "ECO multiblocs"],
+    "gui": "Mêmes terminaux AE2. Les multiblocs se configurent via le contrôleur (slots + boutons) et se valident par la structure.",
+    "workflow": [
+      "Extended Pattern Provider : plus de patterns par bloc, priorité de sortie.",
+      "Quantum Computer : stockage de craft massif, nécessite Quantum Core + structure.",
+      "NeoECOAE : multiblocs de craft à placer selon le schéma du chapitre AE2 addons."
+    ],
+    "tips": ["Lire la quête du chapitre : elle contient le schéma exact du multibloc.", "Le contrôleur affiche les blocs manquants dans sa GUI."],
+    "pitfalls": ["Un multibloc mal formé ne craft pas, même si l'énergie est présente."]
+  },
+  {
+    "id": "mekanism",
+    "name": "Mekanism (+ Generators, Extras, Evolved)",
+    "role": "Traitement des minerais, gaz, énergie, Logistical Sorter.",
+    "key_blocks": ["Enrichment Chamber", "Crusher", "Purification Chamber", "Osmium Compressor", "Metallurgic Infuser", "Digital Miner", "Energy Cube", "Logistical Sorter"],
+    "gui": "Machine Mekanism : côté gauche = entrée, côté droit = sortie, barre d'énergie en bas, boutons de config des faces (6 côtés), slots d'upgrade. Les factories (Basic/Advanced/Elite/Ultimate) ont plusieurs colonnes d'entrée/sortie.",
+    "workflow": [
+      "Placer la machine, clic droit pour ouvrir la GUI.",
+      "Configurer les faces (input/output/energy) avec les boutons de côté.",
+      "Glisser les upgrades dans les slots dédiés (speed, energy, muffling).",
+      "Alimenter en énergie (cable) et fournir les items via hopper/Logistical Sorter."
+    ],
+    "tips": ["Une machine se retourne au clic droit avec un configurateur.", "Le Digital Miner se configure par la GUI (filtres, rayon) et consomme beaucoup d'énergie.", "Les factories multiplient le traitement : 3, 5, 7, 9 items simultanés."],
+    "pitfalls": ["Sans énergie, la machine ne traite rien : vérifier la barre.", "Les gaz (oxygen, hydrogen) nécessitent des tubes/Gas Tank."]
+  },
+  {
+    "id": "thermal",
+    "name": "Thermal (+ Thermal Extra)",
+    "role": "Machines simples et fiables : pulvérisation, fonte, centrifuge, raffinage.",
+    "key_blocks": ["Pulverizer", "Induction Smelter", "Redstone Furnace", "Centrifugal Separator", "Magmatic Dynamo", "Crucible", "Refinery"],
+    "gui": "Machines Thermal : une entrée, une sortie, une zone d'énergie, un slot d'augment. Onglets de configuration (input/output) et bouton de côté.",
+    "workflow": [
+      "Alimenter en RF (dynamo ou cable).",
+      "Mettre l'item dans le slot d'entrée, récupérer la sortie.",
+      "Installer des augments (speed, efficiency, secondary output)."
+    ],
+    "tips": ["Thermal est le meilleur premier palier : peu de gaz, recettes simples.", "Les augments se craftent et se posent dans le slot augment.", "Le Centrifugal Separator traite les poudres complexes."],
+    "pitfalls": ["Les dynamos ont besoin de carburant (charbon/lava) et d'un redstone signal pour démarrer."]
+  },
+  {
+    "id": "exdeorum",
+    "name": "Ex Deorum",
+    "role": "Skyblock : sieve, crucible, barrel, hammer. La base des ressources.",
+    "key_blocks": ["Sieve", "Mechanical Sieve", "Crucible", "Barrel", "Hammer"],
+    "gui": "Sieve : pas de GUI, clic droit avec du gravier/sable/poussière dans la main ; la maille (mesh) doit être dans le slot du sieve. Mechanical Sieve : GUI avec slot mesh + entrée + sortie, alimentation RF.",
+    "workflow": [
+      "Casser les minerais avec un hammer -> gravel.",
+      "Sieve le gravel (mesh string/flint/iron/diamond) -> chunks/poussières.",
+      "Barrel : eau + poussière -> argile ; lava + eau -> obsidienne (selon recettes).",
+      "Crucible : fonte de pierre/verre avec de la chaleur (torch/lava) -> lava.",
+      "Mechanical Sieve : entrée + mesh + énergie -> sifting automatique, sortie par le côté."
+    ],
+    "tips": [
+      "Automatisation : mechanical sieve + hopper/Modular Router pour l'alimentation, Functional Storage/AE2 pour la sortie.",
+      "Vérifier la recette exacte : /v1/recipes?q=mechanical_sieve.",
+      "Les meshes s'usent : prévoir un stock."
+    ],
+    "pitfalls": ["Le sieve vanilla a besoin du bon mesh pour chaque palier.", "Sans hammer, les minerais restent des blocs."]
+  },
+  {
+    "id": "botania",
+    "name": "Botania (+ Botanical Extra Machinery)",
+    "role": "Mana, fleurs, autels runiques, alfheim.",
+    "key_blocks": ["Mana Spreader", "Mana Pool", "Runic Altar", "Petal Apothecary", "Alfheim Portal", "Hopperhock", "Runic Altar"],
+    "gui": "Peu de GUI : la mana se voit dans la barre du pool/spreader. Runic Altar : dernier item = catalyseur, puis clic droit avec baguette.",
+    "workflow": [
+      "Fleurs génératrices -> spreader -> pool.",
+      "Petal Apothecary : eau + pétales + graines -> fleurs.",
+      "Runic Altar : déposer les ingrédients, clic droit avec la baguette de vie.",
+      "Alfheim Portal : mana + livre d'elfe pour les ressources d'Alfheim."
+    ],
+    "tips": ["Hopperhock collecte les items au sol.", "Les fleurs ont une portée : ne pas les surcharger.", "Utiliser les Sparks pour transférer la mana."],
+    "pitfalls": ["La mana n'est pas de l'énergie RF : ne pas la brancher sur un cable."]
+  },
+  {
+    "id": "bloodmagic",
+    "name": "Blood Magic",
+    "role": "Autels de sang, LP, esprits.",
+    "key_blocks": ["Blood Altar", "Sacrificial Knife", "Runes", "Alchemy Array", "Hellfire Forge"],
+    "gui": "Blood Altar : pas de GUI, clic droit avec l'item sur l'autel. La progression se lit aux particules/livre.",
+    "workflow": ["Autel + blood orb + runes pour monter les paliers.", "Saigner avec le couteau pour remplir l'orb.", "Craft des sigils/runes."],
+    "tips": ["Automatisation possible avec des droppers et des runes d'accélération."],
+    "pitfalls": ["Attention à la LP : ne pas mourir à côté de l'autel."]
+  },
+  {
+    "id": "projecte",
+    "name": "ProjectE (+ AppliedE, Team ProjectE)",
+    "role": "EMC : conversion de matière, condensateurs, table de transmutation.",
+    "key_blocks": ["Transmutation Tablet", "Condenser MK1/MK2", "Energy Collector", "Relay", "Alchemical Chest"],
+    "gui": "Table de transmutation : grille de gauche = items connus, slot central = item à convertir, flèche = apprendre. Les EMC s'affichent en haut.",
+    "workflow": ["Mettre un item dans la table pour apprendre son EMC.", "Convertir en items connus.", "Condensateurs pour produire de l'EMC passivement."],
+    "tips": ["AppliedE permet de voir l'EMC dans les terminaux AE2.", "Les collectors/relays produisent de l'EMC : automatiser avec des étages."],
+    "pitfalls": ["L'EMC n'est pas de l'énergie : ne pas confondre avec RF."]
+  },
+  {
+    "id": "avaritia",
+    "name": "Avaritia (Re-Avaritia)",
+    "role": "Endgame : Infinity, Dire Crafting Table.",
+    "key_blocks": ["Dire Crafting Table (9x9)", "Compressed Crafting Table", "Infinity Catalyst"],
+    "gui": "Dire Crafting Table : grille 9x9, résultat au centre-droit. Les recettes Infinity demandent des stacks entiers d'items.",
+    "workflow": ["Craft les compressed blocks.", "Remplir la table 9x9.", "Infinity Ingot -> armures/outils."],
+    "tips": ["Automatiser les crafts intermédiaires avec AE2 avant de remplir la table."],
+    "pitfalls": ["Un seul slot manquant et rien ne craft."]
+  },
+  {
+    "id": "draconicevolution",
+    "name": "Draconic Evolution",
+    "role": "Énergie draconique, fusion crafting, chaos.",
+    "key_blocks": ["Draconic Core", "Energy Core (multibloc)", "Fusion Crafting Core", "Crafting Injector", "Chaos Guardian"],
+    "gui": "Fusion Crafting : 4 injecteurs autour du core, chaque injecteur a un slot. La barre de progression valide le craft.",
+    "workflow": ["Placer le core + 4 injecteurs en croix.", "Mettre les items dans les injecteurs.", "Alimenter et lancer le craft."],
+    "tips": ["Les injecteurs doivent être à la bonne distance et alimentés.", "L'Energy Core stocke des milliards de RF."],
+    "pitfalls": ["Le chaos endommage la zone : prévoir de l'espace."]
+  },
+  {
+    "id": "nuclearcraft",
+    "name": "NuclearCraft Neoteric",
+    "role": "Fission/fusion, radio-isotopes, multiblocs.",
+    "key_blocks": ["Fission Reactor", "Fusion Reactor", "Fuel Reprocessor", "Separator", "Decay Hastener"],
+    "gui": "Les multiblocs ont un contrôleur avec slots de combustible et une barre de chaleur. Les machines ont des slots input/output et de l'énergie.",
+    "workflow": ["Construire le multibloc selon le livre.", "Insérer le combustible dans le contrôleur.", "Refroidir (eau/hélium) et évacuer l'énergie."],
+    "tips": ["Vérifier la température avant de lancer : sinon fusion du cœur.", "Le fuel se retraite pour récupérer les isotopes."],
+    "pitfalls": ["Un réacteur sans refroidissement explose."]
+  },
+  {
+    "id": "masterfulmachinery",
+    "name": "Masterful Machinery",
+    "role": "Multiblocs modulaires (contrôleur + parties + ports).",
+    "key_blocks": ["Controller", "Machine Part", "Item Port", "Energy Port", "Fluid Port"],
+    "gui": "Le contrôleur ouvre une GUI avec les slots d'entrée/sortie définis par le blueprint. Les ports font le lien avec les items/énergie.",
+    "workflow": ["Placer le contrôleur + parties selon le blueprint.", "Brancher les ports.", "Insérer les items dans le contrôleur."],
+    "tips": ["Les blueprints viennent des quêtes ; le contrôleur indique les erreurs de structure.", "Les ports sont les seuls points d'entrée/sortie."],
+    "pitfalls": ["Un bloc mal placé invalide tout le multibloc."]
+  },
+  {
+    "id": "integrateddynamics",
+    "name": "Integrated Dynamics / Terminals",
+    "role": "Logique, variables, réseaux de transport.",
+    "key_blocks": ["Logic Cable", "Variable Store", "Logic Programmer", "Terminal", "Materializer"],
+    "gui": "Logic Programmer : slots pour les variables et opérateurs, arbre de logique. Terminal : liste des variables/items.",
+    "workflow": ["Relier les blocs avec des logic cables.", "Créer des variables dans le Logic Programmer.", "Publier avec le Materializer."],
+    "tips": ["Très puissant pour lire l'état d'une machine (énergie, items).", "Le terminal liste les variables du réseau."]
+  },
+  {
+    "id": "modularrouters",
+    "name": "Modular Routers",
+    "role": "Transport d'items programmable par modules.",
+    "key_blocks": ["Modular Router", "Item Router Module", "Sender/Puller Module", "Distributor"],
+    "gui": "Router : 9 slots de modules, chaque module a une GUI de filtres et de cibles.",
+    "workflow": ["Poser un router.", "Ajouter des modules (pull/send/distribute).", "Configurer les filtres et les directions."],
+    "tips": ["Excellent pour alimenter un mechanical sieve en gravier.", "Les upgrades de vitesse augmentent les transferts."],
+    "pitfalls": ["Un module sans filtre prend tout."]
+  },
+  {
+    "id": "enderio",
+    "name": "EnderIO",
+    "role": "Machines, conduits, soul binder.",
+    "key_blocks": ["SAG Mill", "Alloy Smelter", "Conduits (item/energy/fluid)", "Soul Binder"],
+    "gui": "Machine EnderIO : slots input/output, énergie, upgrades ; la configuration des faces se fait via la GUI (couleurs).",
+    "workflow": ["Alimenter en énergie.", "Configurer les faces.", "Connecter les conduits."],
+    "tips": ["Un conduit peut transporter plusieurs types avec des filtres.", "Les machines ont des upgrades de vitesse."]
+  },
+  {
+    "id": "powah",
+    "name": "Powah",
+    "role": "Génération et stockage d'énergie simple.",
+    "key_blocks": ["Furnator", "Magmator", "Solar Panel", "Energy Cell", "Player Transmitter"],
+    "gui": "Les générateurs ont un slot de carburant et une barre d'énergie. Les cellules affichent le stock.",
+    "workflow": ["Poser un générateur, mettre du carburant.", "Relier avec des cables/energy cells."],
+    "tips": ["Les Player Transmitters chargent les items/armures.", "Bon palier early-mid."]
+  },
+  {
+    "id": "fluxnetworks",
+    "name": "Flux Networks",
+    "role": "Énergie sans fil, contrôle global.",
+    "key_blocks": ["Flux Controller", "Flux Point", "Flux Plug", "Flux Storage"],
+    "gui": "Controller : liste des réseaux, priorités, énergie. Les points/plugs se lient au réseau.",
+    "workflow": ["Créer un réseau dans le controller.", "Poser des plugs (production) et points (consommation).", "Assigner au réseau."],
+    "tips": ["Pratique pour alimenter des machines éloignées sans câbles."]
+  },
+  {
+    "id": "industrialforegoing",
+    "name": "Industrial Foregoing",
+    "role": "Fermes, laser drill, duplication de mobs.",
+    "key_blocks": ["Laser Drill", "Plant Gatherer", "Mob Duplicator", "Mob Slaughter Factory", "Fluid Laser Base"],
+    "gui": "Machines avec slots input/output et zone d'énergie ; certaines ont une GUI de filtre.",
+    "workflow": ["Poser le laser drill + base + lentilles.", "Alimenter en énergie et en items (laser lens).", "Récupérer les minerais."],
+    "tips": ["Le laser drill est une source passive de minerais.", "Le Mob Duplicator a besoin d'essence."]
+  },
+  {
+    "id": "mysticalagriculture",
+    "name": "Mystical Agriculture",
+    "role": "Cultures de ressources.",
+    "key_blocks": ["Essence Seeds", "Farmland", "Growth Accelerator", "Botany Pots"],
+    "gui": "Pas de GUI pour les crops ; Botany Pots a une GUI (seed + soil + output).",
+    "workflow": ["Craft les seeds avec les essences.", "Planter sur farmland.", "Accélérer avec les growth accelerators."],
+    "tips": ["Les essences se récoltent et se recraftent en ressources.", "Botany Pots automatise la pousse."]
+  },
+  {
+    "id": "hostilenetworks",
+    "name": "Hostile Neural Networks",
+    "role": "Simulation de mobs -> loot.",
+    "key_blocks": ["Simulation Chamber", "Loot Fabricator", "Data Model"],
+    "gui": "Chamber : data model + énergie -> prédictions. Loot Fabricator : data model + prédictions -> loot.",
+    "workflow": ["Tuer des mobs pour remplir les data models.", "Chamber pour générer des prédictions.", "Fabricator pour convertir en loot."],
+    "tips": ["Très bon pour les loots rares (wither, dragon)."]
+  },
+  {
+    "id": "woot",
+    "name": "Woot Revived",
+    "role": "Ferme de mobs multibloc.",
+    "key_blocks": ["Woot Controller", "Mob Factory blocks", "Import/Export"],
+    "gui": "Le contrôleur affiche le mob, la durée et l'énergie ; les slots d'import/export sont dans les blocs dédiés.",
+    "workflow": ["Construire la structure autour du contrôleur.", "Insérer une cellule de mob.", "Alimenter en énergie."],
+    "tips": ["Une ferme par mob, très compacte.", "Vérifier les blocs requis avec la quête."]
+  },
+  {
+    "id": "functionalstorage",
+    "name": "Functional Storage",
+    "role": "Drawers, contrôleur, compactage.",
+    "key_blocks": ["Storage Drawer", "Storage Controller", "Compacting Drawer", "Upgrade"],
+    "gui": "Drawer : slots de upgrade + affichage du contenu. Controller : liste des drawers connectés.",
+    "workflow": ["Placer les drawers.", "Relier au controller avec des connecteurs.", "Ajouter les upgrades (capacité, void, redstone)."],
+    "tips": ["Compacting drawer : 1 bloc = 9 lingots = 81 nuggets.", "Le controller permet de tout voir d'un coup."]
+  },
+  {
+    "id": "sophisticatedstorage",
+    "name": "Sophisticated Storage / Backpacks",
+    "role": "Coffres upgradables et sacs à dos.",
+    "key_blocks": ["Chest", "Barrel", "Shulker", "Backpack"],
+    "gui": "Coffre : slots de stockage + slots d'upgrade ; barre de recherche. Backpack : inventory + upgrade slots, s'ouvre avec un raccourci.",
+    "workflow": ["Upgrader le coffre avec les upgrades (capacité, compactage, filtre).", "Relier au controller Sophisticated ou à AE2."],
+    "tips": ["Les upgrades se cumulent jusqu'à un maximum.", "Un backpack garde son contenu à la mort."]
+  },
+  {
+    "id": "cc_tweaked",
+    "name": "CC: Tweaked",
+    "role": "Ordinateurs, turtles, Lua.",
+    "key_blocks": ["Computer", "Turtle", "Monitor", "Disk Drive", "Modem"],
+    "gui": "Computer : terminal texte. Les programmes se lancent avec la commande Lua.",
+    "workflow": ["Craft un computer.", "Écrire un programme (edit/rom).", "Utiliser les périphériques (inventaire, redstone)."],
+    "tips": ["Une turtle peut miner/placer automatiquement.", "Le modem permet de piloter des machines via le réseau."]
+  },
+  {
+    "id": "ftbquests",
+    "name": "FTB Quests",
+    "role": "Livre de quêtes : 43 chapitres, 2765 quêtes.",
+    "key_blocks": ["Quest Book"],
+    "gui": "Livre : chapitres à gauche, quêtes sur la grille. Une quête se termine en cliquant sur les tasks dès que les conditions sont remplies.",
+    "workflow": ["Ouvrir le livre (icône ou touche).", "Suivre les dépendances.", "Réclamer les récompenses."],
+    "tips": ["Le mod expose toutes les quêtes hors-ligne et la progression live via /v1/quests.", "Les quêtes donnent souvent les blueprints de multiblocs."]
+  },
+  {
+    "id": "jei",
+    "name": "Just Enough Items",
+    "role": "Recettes et usages dans le jeu.",
+    "key_blocks": [],
+    "gui": "Panneau droit dans les GUI : recherche, clic sur un item = recette, U = usages.",
+    "workflow": ["Utiliser la barre de recherche.", "Cliquer sur un item pour voir sa recette.", "U pour les usages."],
+    "tips": ["Le mod lit déjà les recettes du RecipeManager ; JEI est surtout utile pour les machines custom non exposées."]
+  },
+  {
+    "id": "journeymap",
+    "name": "JourneyMap",
+    "role": "Carte, waypoints.",
+    "key_blocks": [],
+    "gui": "Carte plein écran (touche J) + waypoints.",
+    "workflow": ["Ouvrir la carte.", "Créer un waypoint."],
+    "tips": ["Utile pour retrouver les fermes/multiblocs d'une grande plateforme."]
+  },
+  {
+    "id": "skylogistics",
+    "name": "Sky Logistics / Logistics Networks",
+    "role": "Transport d'items par réseau.",
+    "key_blocks": ["Node", "Router", "Network cable"],
+    "gui": "Les nœuds ont une GUI de filtres ; le réseau se configure par le controller.",
+    "workflow": ["Relier les blocs au réseau.", "Configurer les filtres."],
+    "tips": ["Bon pour relier les fermes à un storage central."]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "mod.piagent": "Project Infinity Agent",
+  "piagent.hud": "AGENT",
+  "piagent.status": "Pont : %s",
+  "piagent.copied": "Contexte copié dans le presse-papiers",
+  "piagent.cancelled": "Tâches annulées",
+  "piagent.reloaded": "Recettes, quêtes et knowledge rechargées"
+}

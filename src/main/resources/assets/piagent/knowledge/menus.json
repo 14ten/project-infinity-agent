@@ -1,0 +1,146 @@
+[
+  {
+    "match": "ae2",
+    "mod": "ae2",
+    "hint": "Terminal AE2 : les slots affichés sont le contenu du réseau. Cliquer prend l'item dans le curseur, shift-clic le range. La barre de recherche est un text_field (cliquer le widget puis /v1/ui type).",
+    "slots": "0..N = réseau ; inventaire joueur en bas ; crafting terminal = grille 3x3 + résultat."
+  },
+  {
+    "match": "mekanism",
+    "mod": "mekanism",
+    "hint": "Machine Mekanism : entrée à gauche, sortie à droite, énergie en bas ; boutons de côté pour configurer les faces ; slots d'upgrade.",
+    "slots": "factory : plusieurs colonnes input/output ; clic droit sur la machine pour ouvrir."
+  },
+  {
+    "match": "thermal",
+    "mod": "thermal",
+    "hint": "Machine Thermal : input en haut/gauche, output en bas/droite, augment slot à part ; onglets de config.",
+    "slots": "1 entrée + 1 sortie + 1 augment (variable selon la machine)."
+  },
+  {
+    "match": "crafting",
+    "mod": "minecraft",
+    "hint": "Grille de craft vanilla : résultat en slot 0, grille 1..4 (2x2 inventaire) ou 1..9 (3x3 table). Shift-clic sur le résultat craft une fois et range la sortie.",
+    "slots": "0 = résultat, 1..= grille, puis inventaire."
+  },
+  {
+    "match": "furnace",
+    "mod": "minecraft",
+    "hint": "Furnace vanilla : slot 0 = entrée, slot 1 = carburant, slot 2 = sortie. Shift-clic sur la sortie pour tout prendre.",
+    "slots": "0 input, 1 fuel, 2 output."
+  },
+  {
+    "match": "sophisticated",
+    "mod": "sophisticatedstorage",
+    "hint": "Coffre Sophisticated : stockage + slots d'upgrade + barre de recherche ; les upgrades modifient la capacité et les fonctions.",
+    "slots": "stockage en haut, upgrades à droite, boutons de tri."
+  },
+  {
+    "match": "functionalstorage",
+    "mod": "functionalstorage",
+    "hint": "Drawer : pas de transfert complexe, clic pour prendre/poser ; le controller liste tous les drawers connectés.",
+    "slots": "1 slot de drawer + upgrades."
+  },
+  {
+    "match": "ftbquests",
+    "mod": "ftbquests",
+    "hint": "Livre de quêtes : grille de quêtes, clic sur une quête pour ouvrir, boutons de task pour réclamer. Pas de slots d'items.",
+    "slots": "aucun slot."
+  },
+  {
+    "match": "projecte",
+    "mod": "projecte",
+    "hint": "Table de transmutation : grille de gauche = items appris, slot central = item à convertir, bouton flèche = apprendre, barre EMC en haut.",
+    "slots": "curseur + slot de conversion."
+  },
+  {
+    "match": "avaritia",
+    "mod": "avaritia",
+    "hint": "Dire Crafting Table : grille 9x9 + résultat. Chaque slot accepte une stack complète.",
+    "slots": "0 = résultat, 1..81 = grille."
+  },
+  {
+    "match": "draconic",
+    "mod": "draconicevolution",
+    "hint": "Fusion Crafting : le core central + 4 injecteurs, chaque injecteur a un slot ; la barre de progression doit se remplir.",
+    "slots": "core + 4 slots d'injecteur."
+  },
+  {
+    "match": "nuclearcraft",
+    "mod": "nuclearcraft",
+    "hint": "Réacteur : contrôleur avec slot de combustible + barre de chaleur + sortie d'énergie ; surveiller la température.",
+    "slots": "fuel, output, coolant."
+  },
+  {
+    "match": "masterfulmachinery",
+    "mod": "masterfulmachinery",
+    "hint": "Contrôleur Masterful Machinery : slots définis par le blueprint + boutons de validation ; les ports font les entrées/sorties.",
+    "slots": "variable selon le blueprint."
+  },
+  {
+    "match": "integrateddynamics",
+    "mod": "integrateddynamics",
+    "hint": "Logic Programmer : slots de variables + arbre d'opérateurs ; le terminal liste les variables.",
+    "slots": "slots de variables + résultat."
+  },
+  {
+    "match": "modularrouter",
+    "mod": "modularrouters",
+    "hint": "Router : 9 slots de modules, chaque module a sa propre GUI.",
+    "slots": "0..8 modules."
+  },
+  {
+    "match": "enderio",
+    "mod": "enderio",
+    "hint": "Machine EnderIO : input/output + énergie + upgrades ; configurer les faces avec les couleurs.",
+    "slots": "input/output/energy + upgrades."
+  },
+  {
+    "match": "powah",
+    "mod": "powah",
+    "hint": "Générateur Powah : slot de carburant + barre d'énergie ; les cellules affichent le stock.",
+    "slots": "fuel + énergie."
+  },
+  {
+    "match": "flux",
+    "mod": "fluxnetworks",
+    "hint": "Flux Controller : liste des réseaux, priorité, énergie ; les points/plugs se lient au réseau.",
+    "slots": "aucun slot d'item."
+  },
+  {
+    "match": "industrialforegoing",
+    "mod": "industrialforegoing",
+    "hint": "Machine IF : slots input/output, énergie, parfois filtre ; le laser drill a une base + lentilles.",
+    "slots": "variable."
+  },
+  {
+    "match": "exdeorum",
+    "mod": "exdeorum",
+    "hint": "Mechanical Sieve : slot mesh + entrée + sortie + énergie. Le sieve manuel n'a pas de GUI.",
+    "slots": "mesh + input + output."
+  },
+  {
+    "match": "woot",
+    "mod": "woot_revived",
+    "hint": "Woot Controller : choisir le mob, insérer la cellule, alimenter en énergie ; import/export via les blocs dédiés.",
+    "slots": "cellule + énergie."
+  },
+  {
+    "match": "hostilenetworks",
+    "mod": "hostilenetworks",
+    "hint": "Simulation Chamber : data model + énergie -> prédictions ; Loot Fabricator : prédictions -> loot.",
+    "slots": "data model + output."
+  },
+  {
+    "match": "cc_tweaked",
+    "mod": "cc_tweaked",
+    "hint": "Computer : terminal texte, pas de slots ; utiliser les commandes Lua.",
+    "slots": "aucun."
+  },
+  {
+    "match": "jei",
+    "mod": "jei",
+    "hint": "Panneau JEI à droite : recherche + recettes. Ce n'est pas un container, les clics passent par les widgets.",
+    "slots": "aucun slot réel."
+  }
+]

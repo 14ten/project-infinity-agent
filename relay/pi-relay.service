@@ -1,0 +1,19 @@
+[Unit]
+Description=Project Infinity Agent relay
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/project-infinity-agent/relay
+Environment=PORT=8787
+Environment=BIND=0.0.0.0
+EnvironmentFile=/etc/piagent-relay.env
+ExecStart=/usr/bin/node /opt/project-infinity-agent/relay/pi-relay.mjs
+Restart=always
+RestartSec=3
+User=piagent
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

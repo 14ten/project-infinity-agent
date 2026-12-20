@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "piagent": {
+      "type": "local",
+      "command": ["node", "/root/project-infinity-agent/bridge/pi-mcp.mjs"],
+      "environment": {
+        "PIAGENT_RELAY": "https://your-relay.example",
+        "PIAGENT_RELAY_TOKEN": "change-me"
+      },
+      "enabled": true
+    }
+  }
+}

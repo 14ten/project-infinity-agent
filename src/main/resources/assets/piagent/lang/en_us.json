@@ -1,0 +1,8 @@
+{
+  "mod.piagent": "Project Infinity Agent",
+  "piagent.hud": "AGENT",
+  "piagent.status": "Bridge: %s",
+  "piagent.copied": "Context copied to clipboard",
+  "piagent.cancelled": "Tasks cancelled",
+  "piagent.reloaded": "Recipes, quests and knowledge reloaded"
+}
